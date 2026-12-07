@@ -1,0 +1,199 @@
+# noxblue defaults for Umbriel, included by /etc/xdg/umbriel/config.toml.
+# Do not edit a copy of this: put changes in ~/.config/umbriel/local.toml.
+# A port of /etc/niri/config.kdl; the two sessions are meant to feel the same.
+#
+# Check with `umbriel config validate`; reference: https://docs.noctalia.dev/umbriel/
+# Umbriel is a nightly build with no stable release yet, so keys here can be
+# renamed upstream. On a config error it starts with built-in defaults and
+# shows a banner rather than failing to start.
+
+[general]
+# Noctalia does not manage its own session autostart.
+autostart = ["noctalia"]
+# No X11. The Terra package hard-requires xwayland-satellite, so the binary
+# is on the image, but nothing starts it: this turns Umbriel's Xwayland off,
+# and /etc/niri/config.kdl does the same for niri.
+xwayland = false
+# Mod+Shift+/ shows the keybind cheatsheet on demand.
+show_cheatsheet = false
+# Lets Noctalia's notification actions raise the app that sent them, and its
+# launcher focus an already-running window.
+focus_on_activate = true
+
+[environment]
+# XDG_CURRENT_DESKTOP and XDG_SESSION_TYPE are owned by Umbriel and cannot be
+# set here; start-umbriel publishes them to the user manager itself.
+QT_QPA_PLATFORM = "wayland"
+ELECTRON_OZONE_PLATFORM_HINT = "auto"
+QT_QPA_PLATFORMTHEME = "gtk3"
+QT_QPA_PLATFORMTHEME_QT6 = "gtk3"
+
+[input.keyboard]
+# Matches `numlock` in the greeter theme, so the state does not flip at login.
+numlock_toggle = true
+
+[input.touchpad]
+tap = true
+natural_scroll = true
+
+[appearance]
+prefer_no_csd = true
+border_width = 2
+corner_radius = 20
+
+[layout]
+gap = 8
+extent_presets = [0.33333, 0.5, 0.66667]
+
+[layout.scrolling]
+default_extent_fraction = 0.5
+
+# Noctalia's Settings window is a regular toplevel, not a layer surface.
+[[window_rule]]
+match.app_id = "^dev.noctalia.Noctalia$"
+default_floating = true
+default_floating_size_px = { width = 1080, height = 920 }
+
+# Umbriel's own helper windows: the screen-share picker and the global
+# shortcuts editor. Upstream's example config floats them the same way.
+[[window_rule]]
+match.app_id = "^dev.noctalia.UmbrielSharePicker$"
+default_floating = true
+default_floating_size_px = { width = 800, height = 600 }
+
+[[window_rule]]
+match.app_id = "^dev.noctalia.UmbrielShortcuts$"
+default_floating = true
+default_floating_size_px = { width = 940, height = 640 }
+
+# Blur behind Noctalia's surfaces, as its Umbriel guide sets it up. Panels,
+# the dock, notifications and OSDs open over windows, so they blur the live
+# content; the bar and desktop widgets keep the cached wallpaper blur.
+[[layer_rule]]
+match.namespace = "^noctalia-(bar-[^\"]+|notification|dock|panel|attached-panel|osd|desktop-widget-[^\"]*)$"
+blur = true
+blur_ignore_alpha = 0.4
+blur_popups = true
+
+[[layer_rule]]
+match.namespace = "^noctalia-(notification|dock|panel|attached-panel|osd)$"
+blur_optimized = false
+
+# Defining [keybinds] replaces Umbriel's whole built-in set, so every bind
+# that should exist is listed. Keys match /etc/niri/config.kdl.
+[keybinds]
+
+# Noctalia
+"Mod+Space" = "spawn noctalia msg panel-toggle launcher"
+"Mod+D" = "spawn noctalia msg panel-toggle launcher"
+"Mod+V" = "spawn noctalia msg panel-toggle clipboard"
+"Mod+S" = "spawn noctalia msg panel-toggle control-center"
+"Mod+Comma" = "spawn noctalia msg settings-toggle"
+"Mod+X" = "spawn noctalia msg panel-toggle session"
+"Mod+N" = "spawn noctalia msg panel-toggle control-center notifications"
+"Mod+W" = "spawn noctalia msg panel-toggle wallpaper"
+"Super+Alt+L" = "spawn noctalia msg session lock"
+
+# Applications
+"Mod+Return" = { action = "spawn kitty", repeat = false }
+"Mod+T" = { action = "spawn kitty", repeat = false }
+"Mod+E" = { action = "spawn luciole", repeat = false }
+
+# Session. Not in the niri config: a way out that does not depend on the
+# shell while this session is on trial. Asks for confirmation first.
+"Mod+Escape" = { action = "session-quit", repeat = false }
+
+# Overview and cheatsheet
+"Mod+O" = { action = "overview-toggle", repeat = false }
+"Mod+Tab" = { action = "overview-toggle", repeat = false }
+"Mod+Shift+Slash" = { action = "cheatsheet-toggle", repeat = false }
+
+# Windows
+"Mod+Q" = { action = "window-close", repeat = false }
+"Mod+Left" = "window-focus-left"
+"Mod+Down" = "window-focus-down"
+"Mod+Up" = "window-focus-up"
+"Mod+Right" = "window-focus-right"
+"Mod+H" = "window-focus-left"
+"Mod+J" = "window-focus-down"
+"Mod+K" = "window-focus-up"
+"Mod+L" = "window-focus-right"
+"Mod+Shift+Left" = "column-move-left"
+"Mod+Shift+Down" = "window-move-down"
+"Mod+Shift+Up" = "window-move-up"
+"Mod+Shift+Right" = "column-move-right"
+"Mod+Shift+H" = "column-move-left"
+"Mod+Shift+J" = "window-move-down"
+"Mod+Shift+K" = "window-move-up"
+"Mod+Shift+L" = "column-move-right"
+
+# Workspaces
+"Mod+Page_Down" = "workspace-next"
+"Mod+Page_Up" = "workspace-previous"
+"Mod+Shift+Page_Down" = "column-move-to-workspace-next"
+"Mod+Shift+Page_Up" = "column-move-to-workspace-previous"
+"Mod+1" = "workspace-switch 1"
+"Mod+2" = "workspace-switch 2"
+"Mod+3" = "workspace-switch 3"
+"Mod+4" = "workspace-switch 4"
+"Mod+5" = "workspace-switch 5"
+"Mod+6" = "workspace-switch 6"
+"Mod+7" = "workspace-switch 7"
+"Mod+8" = "workspace-switch 8"
+"Mod+9" = "workspace-switch 9"
+"Mod+Shift+1" = "column-move-to-workspace 1"
+"Mod+Shift+2" = "column-move-to-workspace 2"
+"Mod+Shift+3" = "column-move-to-workspace 3"
+"Mod+Shift+4" = "column-move-to-workspace 4"
+"Mod+Shift+5" = "column-move-to-workspace 5"
+"Mod+Shift+6" = "column-move-to-workspace 6"
+"Mod+Shift+7" = "column-move-to-workspace 7"
+"Mod+Shift+8" = "column-move-to-workspace 8"
+"Mod+Shift+9" = "column-move-to-workspace 9"
+
+# Monitors
+"Mod+Ctrl+Left" = "output-focus-left"
+"Mod+Ctrl+Down" = "output-focus-down"
+"Mod+Ctrl+Up" = "output-focus-up"
+"Mod+Ctrl+Right" = "output-focus-right"
+"Mod+Ctrl+H" = "output-focus-left"
+"Mod+Ctrl+J" = "output-focus-down"
+"Mod+Ctrl+K" = "output-focus-up"
+"Mod+Ctrl+L" = "output-focus-right"
+"Mod+Shift+Ctrl+Left" = "column-move-to-output-left"
+"Mod+Shift+Ctrl+Down" = "column-move-to-output-down"
+"Mod+Shift+Ctrl+Up" = "column-move-to-output-up"
+"Mod+Shift+Ctrl+Right" = "column-move-to-output-right"
+"Mod+Shift+Ctrl+H" = "column-move-to-output-left"
+"Mod+Shift+Ctrl+J" = "column-move-to-output-down"
+"Mod+Shift+Ctrl+K" = "column-move-to-output-up"
+"Mod+Shift+Ctrl+L" = "column-move-to-output-right"
+
+# Column sizing
+"Mod+R" = "window-cycle-primary-extent"
+"Mod+F" = { action = "window-toggle-maximize", repeat = false }
+"Mod+Shift+F" = { action = "window-toggle-fullscreen", repeat = false }
+
+# Screenshots. Umbriel has no screenshot UI of its own, so Print goes to
+# Noctalia's region tool, which niri keeps on Shift+Print; both work here.
+# Ctrl+Print saves the whole desktop with grim. There is no window shot
+# (Alt+Print under niri).
+"Print" = { action = "spawn noctalia msg screenshot-region", repeat = false }
+"Shift+Print" = { action = "spawn noctalia msg screenshot-region", repeat = false }
+"Ctrl+Print" = { action = "spawn /usr/libexec/noxblue-screenshot", repeat = false }
+
+# Noctalia's Screen Toolkit plugin, enabled in /etc/skel's Noctalia config.
+"Mod+Shift+S" = { action = "spawn noctalia msg plugin alexander/screen-toolkit:service all toggle", repeat = false }
+"Mod+Shift+T" = { action = "spawn noctalia msg plugin alexander/screen-toolkit:service all ocr", repeat = false }
+"Mod+Shift+C" = { action = "spawn noctalia msg plugin alexander/screen-toolkit:service all colorPicker", repeat = false }
+
+# Media keys through Noctalia, so its OSD shows the change.
+"XF86AudioRaiseVolume" = { action = "spawn noctalia msg volume-up 3", allow_when_locked = true }
+"XF86AudioLowerVolume" = { action = "spawn noctalia msg volume-down 3", allow_when_locked = true }
+"XF86AudioMute" = { action = "spawn noctalia msg volume-mute", allow_when_locked = true, repeat = false }
+"XF86AudioMicMute" = { action = "spawn noctalia msg mic-mute", allow_when_locked = true, repeat = false }
+"XF86MonBrightnessUp" = { action = "spawn noctalia msg brightness-up current 5", allow_when_locked = true }
+"XF86MonBrightnessDown" = { action = "spawn noctalia msg brightness-down current 5", allow_when_locked = true }
+"XF86AudioPlay" = { action = "spawn noctalia msg media toggle", allow_when_locked = true, repeat = false }
+"XF86AudioNext" = { action = "spawn noctalia msg media next", allow_when_locked = true, repeat = false }
+"XF86AudioPrev" = { action = "spawn noctalia msg media previous", allow_when_locked = true, repeat = false }

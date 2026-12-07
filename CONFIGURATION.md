@@ -37,6 +37,31 @@
 `honor-xdg-activation-with-invalid-serial` debug flag, the backdrop layer rule)
 are explained in the file.
 
+## Umbriel (trial session)
+
+Noctalia's own compositor is installed next to niri: pick **Umbriel** in the
+greeter's session picker. It is a nightly build with no stable release, so it
+changes with every image; niri stays the session to fall back to.
+
+`/etc/xdg/umbriel/config.toml` only includes `noxblue.toml` (the defaults, a
+port of the niri config with the same keys) and then
+`~/.config/umbriel/local.toml`, where your additions and overrides go. A
+`~/.config/umbriel/config.toml` replaces all of it. `umbriel config validate`
+checks the result.
+
+Differences from niri:
+
+| Key | Under Umbriel |
+| --- | --- |
+| <kbd>Print</kbd> | Noctalia's region screenshot (no compositor screenshot UI) |
+| <kbd>Ctrl</kbd>+<kbd>Print</kbd> | Whole desktop to `~/Pictures/Screenshots` via grim |
+| <kbd>Alt</kbd>+<kbd>Print</kbd> | Unbound: no window screenshot |
+| <kbd>Mod</kbd>+<kbd>Shift</kbd>+<kbd>/</kbd> | Umbriel's keybind cheatsheet |
+| <kbd>Mod</kbd>+<kbd>Esc</kbd> | Quit the session, after a confirmation |
+
+Screen sharing goes through Umbriel's own portal backend rather than the GNOME
+one. X11 is off in both sessions.
+
 ## Noctalia
 
 Merges every `*.toml` in `~/.config/noctalia/`; GUI changes land in
@@ -66,8 +91,8 @@ Any other tool binds the same way:
   settings (the gear under **Settings → Plugins**). Other languages need
   `tesseract-langpack-<code>` in the recipe.
 - **Colour picker**: the plugin calls `hyprpicker`, which Fedora does not
-  carry. `/usr/bin/hyprpicker` here is a stand-in over `niri msg pick-color`;
-  it only does `--format=hex`, which is all the plugin uses.
+  carry. `/usr/bin/hyprpicker` here is a stand-in over `niri msg pick-color`,
+  or slurp + grim under Umbriel; it only does `--format=hex`, which is all the plugin uses.
 - **Recording** uses Fedora's `wf-recorder`. It defaults to VP9 + Opus and the
   plugin passes it no codec, so MP4s are VP9 rather than H.264; the plugin's
   codec setting only applies to `wl-screenrec` and `gpu-screen-recorder`,

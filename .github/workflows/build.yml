@@ -59,6 +59,27 @@ jobs:
               niri validate -c files/system/etc/niri/config.kdl
             '
 
+      # Umbriel does start on a broken config, but with built-in defaults: no
+      # Noctalia, none of these keybinds. It is a nightly whose config keys
+      # still change, so check against the same build the image will get. Both
+      # files are named because the entry point only lists optional includes.
+      - name: Validate Umbriel config with Terra's nightly
+        run: |
+          set -euo pipefail
+          ver=$(sed -n 's/^image-version:[[:space:]]*\([0-9][0-9]*\).*/\1/p' recipes/recipe.yml)
+          test -n "$ver" || { echo "could not read image-version from recipes/recipe.yml" >&2; exit 1; }
+          docker run --rm -v "$PWD:/src:ro" -w /src \
+            "registry.fedoraproject.org/fedora:$ver" \
+            bash -euo pipefail -c '
+              cp files/dnf/terra.repo /etc/yum.repos.d/terra.repo
+              rpm --import "$(sed -n "s/^gpgkey=//p" files/dnf/terra.repo)"
+              dnf -y -q install umbriel-nightly >/dev/null
+              rpm -q umbriel-nightly
+              for f in noxblue.toml config.toml; do
+                umbriel -c "files/system/etc/xdg/umbriel/$f" config validate
+              done
+            '
+
   bluebuild:
     name: Build Custom Image
     needs: validate

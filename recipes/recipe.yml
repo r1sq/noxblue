@@ -39,8 +39,8 @@ modules:
         # files/dnf/terra.repo. Fyra Labs' Terra, restricted with
         # `includepkgs=` so it cannot shadow anything Fedora ships -- see the
         # comments in that file. It is here for the packages Fedora does not
-        # carry: noctalia-greeter, starship and luciole. Noctalia
-        # itself comes from Fedora's own repos, so no COPR is needed at all.
+        # carry: noctalia-greeter, starship, luciole and the nightly builds
+        # of Umbriel and Noctalia. No COPR is needed.
         - terra.repo
       keys:
         # Required, not optional. `gpgkey=` in the .repo file only tells dnf
@@ -55,7 +55,8 @@ modules:
       # which are either redundant with Noctalia or (in Xwayland's case)
       # reintroduce X11, which secureblue's DE criteria explicitly want to be
       # disableable. Weak deps are off, so anything actually needed is listed
-      # explicitly.
+      # explicitly. xwayland-satellite now arrives anyway, as a hard
+      # dependency of umbriel-nightly; both compositor configs switch X11 off.
       install-weak-deps: false
       packages:
         # Shell / compositor. Noctalia v5 is a native C++/OpenGL ES shell -- it
@@ -63,7 +64,17 @@ modules:
         # and no separate launcher, bar, notification daemon, lock screen,
         # wallpaper tool or settings app to install alongside it.
         - niri
-        - noctalia
+        # Noctalia's nightly, from Terra, in place of Fedora's stable
+        # `noctalia` (the two conflict): the Umbriel integration is developed
+        # against current Noctalia, and Fedora's release trails it.
+        - noctalia-nightly
+        # Umbriel, Noctalia's own compositor (C++, wlroots), as a second
+        # session next to niri while it is on trial: the greeter's session
+        # picker lists both. There is no stable release, only this nightly, so
+        # it changes with every image build. It pulls in
+        # xdg-desktop-portal-umbriel-nightly and xwayland-satellite itself.
+        # Config: /etc/xdg/umbriel/.
+        - umbriel-nightly
         - greetd
         - greetd-selinux
         # Formerly weak deps of noctalia that we do want: DDC/CI brightness on
@@ -125,9 +136,12 @@ modules:
         - bc
         - pulseaudio-utils
         # The colour picker wants hyprpicker, which neither Fedora nor Terra
-        # carries. /usr/bin/hyprpicker in this image is a stand-in over
-        # `niri msg pick-color` (see the file); mpv, for the legacy panel's
+        # carries. /usr/bin/hyprpicker in this image is a stand-in (see the
+        # file): `niri msg pick-color` under niri, slurp + grim under
+        # Umbriel. grim also takes Umbriel's full-desktop screenshot
+        # (/usr/libexec/noxblue-screenshot). mpv, for the legacy panel's
         # recording preview, is left out.
+        - grim
         # Luciole, Noctalia's file manager (C++, direct Wayland/GLES, no GTK
         # or Qt), stable build from Terra. It hard-requires gvfs (Trash,
         # remote locations); the rest are its weak deps worth having, since
@@ -153,8 +167,8 @@ modules:
         # that transaction, so the greeter's dependencies (wlroots >= 0.20,
         # dbus, greetd) become unresolvable. `includepkgs` in
         # files/dnf/terra.repo already guarantees Terra cannot supply anything
-        # else -- including its own older `noctalia` build -- so nothing is
-        # lost by dropping it.
+        # else -- including its own older stable `noctalia` build -- so
+        # nothing is lost by dropping it.
         - noctalia-greeter
     # The base's own session (sway, sddm, waybar, foot, swaylock, ...) stays
     # installed but unused: sddm is disabled below and nothing starts sway.

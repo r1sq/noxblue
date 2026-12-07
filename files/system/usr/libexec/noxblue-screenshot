@@ -1,0 +1,9 @@
+#!/usr/bin/bash
+# noxblue: save the whole desktop to ~/Pictures/Screenshots with grim. Bound
+# to Ctrl+Print in the Umbriel session, which has no screenshot action of its
+# own; niri uses its built-in one instead.
+set -euo pipefail
+
+dir="${XDG_PICTURES_DIR:-${HOME}/Pictures}/Screenshots"
+mkdir -p "${dir}"
+exec grim "${dir}/Screenshot from $(date '+%Y-%m-%d %H-%M-%S').png"

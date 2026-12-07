@@ -3,8 +3,15 @@
 // defaults and only add to them -- in ~/.config/niri/local.kdl (see the include
 // at the bottom of this file).
 //
-// Note: xwayland-satellite is deliberately not installed, so X11-only clients
-// will not start. See the security notes in the repo README.
+// Note: no X11. X11-only clients will not start; see the security notes in
+// the repo README.
+
+// xwayland-satellite is on the image only because the Umbriel package
+// requires it. niri starts it on demand whenever it finds the binary, so it
+// has to be switched off explicitly to keep this session free of X11.
+xwayland-satellite {
+    off
+}
 
 input {
     keyboard {

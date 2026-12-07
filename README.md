@@ -19,8 +19,8 @@ screenshots, and it ships in Fedora's own repos: no COPRs.
 | | |
 | --- | --- |
 | **Base** | secureblue `sericea-main-hardened` (Fedora Sway Atomic 44) |
-| **Compositor** | niri 26.04 |
-| **Shell** | Noctalia 5 |
+| **Compositor** | niri 26.04; Umbriel (nightly) as a second, trial session |
+| **Shell** | Noctalia 5 (nightly) |
 | **Login** | greetd + noctalia-greeter |
 | **Terminal** | kitty, fish + Starship |
 | **Files** | Luciole, also the Open/Save dialog |
@@ -58,7 +58,9 @@ secureblue, its reject-by-default policy needs the key trusted first: see
   and `starship`,
   restricted with `includepkgs`, GPG-checked and removed from the finished
   image. See `files/dnf/terra.repo`.
-- **No Xwayland.** Add `xwayland-satellite` to the recipe for X11 apps.
+- **No Xwayland.** `xwayland-satellite` is on the image as a dependency of
+  Umbriel but switched off in both compositor configs; turn it on there for
+  X11 apps.
 - **The login screen lists local accounts.** noctalia-greeter cannot hide them.
 - **The image bars D3cold on the Intel AX210** (`8086:2725`). On Framework 13
   AMD the platform powers that card's PCIe port down during s2idle and never

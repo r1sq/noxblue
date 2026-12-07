@@ -1,6 +1,9 @@
 # Fyra Labs' Terra repository, used at build time for the packages Fedora
 # does not carry: noctalia-greeter, starship and luciole (Noctalia's file
 # manager, with its fish completion subpackage).
+# It also supplies the nightly builds
+# of Umbriel (Noctalia's compositor, with its portal backend) and of the
+# Noctalia shell itself, which Fedora has only as a stable release.
 #
 # Three deliberate restrictions:
 #
@@ -13,7 +16,12 @@
 #                needs gvfs, tomlplusplus and the usual Wayland/Pango/
 #                GdkPixbuf libraries, all from Fedora. The stable
 #                `luciole` is listed by exact name, so `luciole-nightly`
-#                stays excluded.
+#                stays excluded. umbriel-nightly needs wlroots 0.20,
+#                libeis, libdisplay-info and xwayland-satellite from
+#                Fedora, plus xdg-desktop-portal-umbriel-nightly from
+#                here. noctalia-nightly replaces Fedora's `noctalia`
+#                (the two conflict); Terra's own stale `noctalia` and
+#                `noctalia-legacy` stay excluded.
 #   priority     Belt and braces: even inside includepkgs, Fedora wins ties.
 #   releasever   Hardcoded rather than $releasever. The secureblue base does
 #                not necessarily report the version this image is built for.
@@ -33,5 +41,5 @@ enabled=1
 enabled_metadata=1
 metadata_expire=4h
 skip_if_unavailable=False
-includepkgs=noctalia-greeter starship luciole luciole-fish-completion
+includepkgs=noctalia-greeter starship luciole luciole-fish-completion umbriel-nightly xdg-desktop-portal-umbriel-nightly noctalia-nightly
 priority=200

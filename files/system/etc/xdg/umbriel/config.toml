@@ -1,0 +1,22 @@
+# noxblue: entry point for the Umbriel session.
+#
+# Umbriel reads the first config.toml it finds -- ~/.config/umbriel/, then
+# here, then /usr/share/umbriel/ -- and uses that one file whole, without
+# merging it with the others. An including file is also applied *after* its
+# includes, so settings written here would beat a user's. That is why this
+# file holds nothing but the include list: entries apply in order, so
+# local.toml is applied last and wins.
+#
+#   noxblue.toml  the image's defaults, next to this file
+#   local.toml    yours; add to or override the defaults. Tables merge by
+#                 key, so one [keybinds] entry changes one bind. Created
+#                 later, it is picked up without a restart.
+#
+# To drop the defaults entirely, write ~/.config/umbriel/config.toml instead.
+# Both are in the optional list only because that is the one list whose order
+# covers both files; noxblue.toml always exists.
+[include.optional]
+files = [
+  "noxblue.toml",
+  "~/.config/umbriel/local.toml",
+]
