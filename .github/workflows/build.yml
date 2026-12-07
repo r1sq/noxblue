@@ -76,7 +76,7 @@ jobs:
               dnf -y -q install umbriel-nightly >/dev/null
               rpm -q umbriel-nightly
               for f in noxblue.toml config.toml; do
-                umbriel -c "files/system/etc/xdg/umbriel/$f" config validate
+                umbriel config validate -c "files/system/etc/xdg/umbriel/$f"
               done
             '
 
