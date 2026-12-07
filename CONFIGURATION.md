@@ -15,7 +15,7 @@
 | <kbd>Mod</kbd>+<kbd>,</kbd> | Noctalia settings |
 | <kbd>Mod</kbd>+<kbd>X</kbd> | Session menu |
 | <kbd>Super</kbd>+<kbd>Alt</kbd>+<kbd>L</kbd> | Lock |
-| <kbd>Mod</kbd>+<kbd>T</kbd> | Terminal |
+| <kbd>Mod</kbd>+<kbd>Enter</kbd> / <kbd>Mod</kbd>+<kbd>T</kbd> | Terminal |
 | <kbd>Mod</kbd>+<kbd>Q</kbd> | Close window |
 | <kbd>Mod</kbd>+<kbd>O</kbd> / <kbd>Mod</kbd>+<kbd>Tab</kbd> | Overview |
 | <kbd>Mod</kbd>+<kbd>H</kbd> <kbd>J</kbd> <kbd>K</kbd> <kbd>L</kbd> or arrows | Move focus |
@@ -83,11 +83,12 @@ through the bar's Add-widget picker.
 
 ## Shell
 
-Alacritty opens **fish** through `/etc/alacritty/alacritty.toml`; the login
-shell stays bash, so `/etc/profile.d` still builds the session environment.
-Alacritty reads that file only when you have no config of your own: if you do,
-add `import = ["/etc/alacritty/alacritty.toml"]` or your own
-`[terminal.shell]`.
+kitty opens **fish** through `/etc/xdg/kitty/kitty.conf`; the login shell
+stays bash, so `/etc/profile.d` still builds the session environment. kitty
+reads that file only when you have no `~/.config/kitty/kitty.conf`: if you do,
+add `include /etc/xdg/kitty/kitty.conf` or your own `shell` line.
+`/etc/xdg/xdg-terminals.list` makes kitty the terminal for `Terminal=true`
+applications as well.
 
 `/usr/share/fish/vendor_conf.d/noxblue.fish` shows the login banner in place of
 fish's greeting and starts **Starship** with `/usr/share/noxblue/starship.toml`:

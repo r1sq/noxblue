@@ -1,0 +1,3 @@
+# noxblue: default terminal for xdg-terminal-exec, i.e. for launching
+# Terminal=true desktop entries. Override in ~/.config/xdg-terminals.list.
+kitty.desktop

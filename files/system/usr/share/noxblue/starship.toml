@@ -3,7 +3,7 @@
 # to change it: https://starship.rs/config/
 #
 # Colours are the terminal's named ANSI colours rather than hex, so the prompt
-# follows whatever palette Alacritty has, including Noctalia's generated one.
+# follows whatever palette kitty has, including Noctalia's generated one.
 # Glyphs are Nerd Font symbols; the image ships NerdFontsSymbolsOnly, which
 # fontconfig falls back to from any monospace font.
 #

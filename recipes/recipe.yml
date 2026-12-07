@@ -91,10 +91,14 @@ modules:
         # GTK 3 theme matching Adwaita dark. secureblue installs it on this
         # base already; listed so the gschema default below never dangles.
         - adw-gtk3-theme
-        # Userland. fish is the shell Alacritty opens (/etc/alacritty), with
+        # Userland. fish is the shell kitty opens (/etc/xdg/kitty), with
         # Starship as its prompt; the login shell stays bash.
         - fish
-        - alacritty
+        - kitty
+        # GLib (and so most launchers) opens Terminal=true apps through
+        # xdg-terminal-exec; its hardcoded fallback list has no kitty.
+        # /etc/xdg/xdg-terminals.list points it at kitty.desktop.
+        - xdg-terminal-exec
         - wl-clipboard
         # Noctalia's Screen Toolkit plugin (alexander/screen-toolkit, enabled
         # in /etc/skel). Screenshots and annotation go through Noctalia itself;

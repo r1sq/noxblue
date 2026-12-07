@@ -144,9 +144,13 @@ binds {
         spawn "noctalia" "msg" "session" "lock";
     }
 
-    // Terminal
-    Mod+T hotkey-overlay-title="Terminal" {
-        spawn "alacritty";
+    // Terminal. Mod+T is niri's stock binding, kept as a hidden alias.
+    Mod+Return hotkey-overlay-title="Terminal" {
+        spawn "kitty";
+    }
+
+    Mod+T hotkey-overlay-title=null {
+        spawn "kitty";
     }
 
     // Niri overview
