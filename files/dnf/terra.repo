@@ -1,14 +1,19 @@
-# Fyra Labs' Terra repository, used at build time for exactly two packages
-# Fedora does not carry: noctalia-greeter and starship.
+# Fyra Labs' Terra repository, used at build time for the packages Fedora
+# does not carry: noctalia-greeter, starship and luciole (Noctalia's file
+# manager, with its fish completion subpackage).
 #
 # Three deliberate restrictions:
 #
 #   includepkgs  Terra ships ~5000 packages, many of them newer rebuilds of
-#                things Fedora already provides. Limiting it to these two
+#                things Fedora already provides. Limiting it to these
 #                means it cannot silently win a version comparison against a
 #                Fedora package. The greeter's only non-Fedora-satisfiable
 #                dependencies are dbus, greetd and wlroots >= 0.20, all of
-#                which are in Fedora 44; starship needs only glibc.
+#                which are in Fedora 44; starship needs only glibc; luciole
+#                needs gvfs, tomlplusplus and the usual Wayland/Pango/
+#                GdkPixbuf libraries, all from Fedora. The stable
+#                `luciole` is listed by exact name, so `luciole-nightly`
+#                stays excluded.
 #   priority     Belt and braces: even inside includepkgs, Fedora wins ties.
 #   releasever   Hardcoded rather than $releasever. The secureblue base does
 #                not necessarily report the version this image is built for.
@@ -28,5 +33,5 @@ enabled=1
 enabled_metadata=1
 metadata_expire=4h
 skip_if_unavailable=False
-includepkgs=noctalia-greeter starship
+includepkgs=noctalia-greeter starship luciole luciole-fish-completion
 priority=200

@@ -23,6 +23,7 @@ screenshots, and it ships in Fedora's own repos: no COPRs.
 | **Shell** | Noctalia 5 |
 | **Login** | greetd + noctalia-greeter |
 | **Terminal** | kitty, fish + Starship |
+| **Files** | Luciole, also the Open/Save dialog |
 | **Screen tools** | Noctalia's Screen Toolkit plugin: OCR, QR, colour picker, palette, Lens, measure, recording |
 | **Extras** | Homebrew (secureblue's `brew-proxy`), Flathub (system + user), zram tuned for desktop use |
 | **Flatpaks** | Flatseal, Warehouse, Mission Center, Clapper, Loupe |

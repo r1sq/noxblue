@@ -37,9 +37,9 @@ modules:
       cleanup: true
       files:
         # files/dnf/terra.repo. Fyra Labs' Terra, restricted with
-        # `includepkgs=noctalia-greeter starship` so it cannot shadow anything
-        # Fedora ships -- see the comments in that file. It is here for exactly
-        # two packages Fedora does not carry: noctalia-greeter and starship. Noctalia
+        # `includepkgs=` so it cannot shadow anything Fedora ships -- see the
+        # comments in that file. It is here for the packages Fedora does not
+        # carry: noctalia-greeter, starship and luciole. Noctalia
         # itself comes from Fedora's own repos, so no COPR is needed at all.
         - terra.repo
       keys:
@@ -128,11 +128,26 @@ modules:
         # carries. /usr/bin/hyprpicker in this image is a stand-in over
         # `niri msg pick-color` (see the file); mpv, for the legacy panel's
         # recording preview, is left out.
-        # The packages Fedora does not carry, both from Terra (see
+        # Luciole, Noctalia's file manager (C++, direct Wayland/GLES, no GTK
+        # or Qt), stable build from Terra. It hard-requires gvfs (Trash,
+        # remote locations); the rest are its weak deps worth having, since
+        # weak deps are off: SMB shares, PDF previews (pdftoppm) and
+        # encrypted 7z. Video thumbnails would need ffmpegthumbnailer, left
+        # out so nothing can pull ffmpeg-free over secureblue's ffmpeg.
+        # It reads no system-wide config of its own, so the image only wires
+        # it in from outside: Mod+E in niri's config, the folder default in
+        # /etc/xdg/mimeapps.list and the FileChooser portal in
+        # /etc/xdg/xdg-desktop-portal/niri-portals.conf.
+        - luciole
+        - luciole-fish-completion
+        - gvfs-smb
+        - poppler-utils
+        - 7zip
+        # The packages Fedora does not carry, all from Terra (see
         # files/dnf/terra.repo). Starship comes from Terra rather than as a
         # GitHub release tarball so it is GPG-checked like everything else.
         - starship
-        # Both are listed as ordinary packages rather than under a `repo: terra`
+        # They are listed as ordinary packages rather than under a `repo: terra`
         # entry on purpose: that form makes the module run `dnf install
         # --repoid terra`, and --repoid *disables every other repository* for
         # that transaction, so the greeter's dependencies (wlroots >= 0.20,

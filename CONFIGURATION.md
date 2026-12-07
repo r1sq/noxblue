@@ -16,6 +16,7 @@
 | <kbd>Mod</kbd>+<kbd>X</kbd> | Session menu |
 | <kbd>Super</kbd>+<kbd>Alt</kbd>+<kbd>L</kbd> | Lock |
 | <kbd>Mod</kbd>+<kbd>Enter</kbd> / <kbd>Mod</kbd>+<kbd>T</kbd> | Terminal |
+| <kbd>Mod</kbd>+<kbd>E</kbd> | File manager (Luciole) |
 | <kbd>Mod</kbd>+<kbd>Q</kbd> | Close window |
 | <kbd>Mod</kbd>+<kbd>O</kbd> / <kbd>Mod</kbd>+<kbd>Tab</kbd> | Overview |
 | <kbd>Mod</kbd>+<kbd>H</kbd> <kbd>J</kbd> <kbd>K</kbd> <kbd>L</kbd> or arrows | Move focus |
@@ -80,6 +81,16 @@ For an account that existed before this, copy the `[plugins]`,
 `/etc/skel/.config/noctalia/config.toml` into `~/.config/noctalia/`, or run
 `noctalia msg plugins enable alexander/screen-toolkit` and add the widget
 through the bar's Add-widget picker.
+
+## File manager
+
+**Luciole** is the file manager (<kbd>Mod</kbd>+<kbd>E</kbd>), the default for
+folders through `/etc/xdg/mimeapps.list`, and the Open/Save dialog other apps
+get through the portal (`/etc/xdg/xdg-desktop-portal/niri-portals.conf`). Its
+settings live only in `~/.config/luciole/`; it reads nothing system-wide. To
+go back to the GTK file dialog, copy the portal file to
+`~/.config/xdg-desktop-portal/niri-portals.conf` and drop the `FileChooser`
+line.
 
 ## Shell
 

@@ -1,0 +1,8 @@
+# noxblue: system-wide default applications. Only what is listed here is
+# decided; every other type falls through to /usr/share/applications.
+# Override per user in ~/.config/mimeapps.list.
+#
+# Luciole registers for inode/directory but does not make itself the default,
+# and the Sway Atomic base carries its own file manager.
+[Default Applications]
+inode/directory=dev.noctalia.luciole.desktop

@@ -153,6 +153,11 @@ binds {
         spawn "kitty";
     }
 
+    // File manager: Luciole, Noctalia's own.
+    Mod+E hotkey-overlay-title="File Manager" {
+        spawn "luciole";
+    }
+
     // Niri overview
     Mod+O repeat=false {
         toggle-overview;
